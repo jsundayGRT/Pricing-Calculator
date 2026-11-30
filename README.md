@@ -107,6 +107,13 @@ npm test            # browser tests against the dev server
 npm run test:unit   # unit tests (proposal, PDF, Slack, email, storage); no browser or app needed
 ```
 
+**Checking prices against the pricing spreadsheet.** `tests/unit/spreadsheet-cases.spec.ts` runs 47 corner cases (each band, every bundle step, Enterprise from 1 to 10,000,000 seats and the implementation cap, terms, Early Pay, discounts up to the margin floor, locations, pilots and the Year 1 credit, on-prem) and checks the calculator against what the spreadsheet's own formulas give. When the spreadsheet changes, regenerate the expected numbers (no Excel needed). The script stops and lists the rates that differ if the calculator's rates no longer match the spreadsheet's:
+
+```bash
+python3 scripts/spreadsheet_cases.py "path/to/GRT_Pricing_Model.xlsx"
+npm run test:unit
+```
+
 ## Deploy
 
 Push to `main` with the GitHub repo connected to Vercel. Set the env vars in the Vercel project and redeploy.
